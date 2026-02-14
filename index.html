@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine For Yopie 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background: linear-gradient(-45deg,#2b0a1a,#4b1248,#8e244d,#ff4e88);
+    background-size:400% 400%;
+    animation:gradientMove 12s ease infinite;
+    color:white;
+}
+
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.page{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.05);
+    transition:1s;
+}
+
+h1{
+    font-size:45px;
+    text-shadow:0 0 20px #ff79a8;
+}
+
+.subtitle{
+    margin:15px 0 25px;
+    font-weight:300;
+}
+
+/* FOTO */
+.photo{
+    width:260px;
+    height:260px;
+    border-radius:30px;
+    object-fit:cover;
+    box-shadow:0 0 40px #ff79a8;
+    animation:float 4s ease-in-out infinite;
+    margin-bottom:25px;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-20px);}
+}
+
+/* BUTTON */
+button{
+    padding:14px 35px;
+    border:none;
+    border-radius:50px;
+    background:#ff4e88;
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.4s;
+    box-shadow:0 0 25px #ff4e88;
+}
+
+button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 40px #ff79a8;
+}
+
+/* HALAMAN COKLAT */
+#surprise{
+    opacity:0;
+    pointer-events:none;
+}
+
+/* COKLAT */
+.chocolate{
+    width:230px;
+    cursor:pointer;
+    transition:0.5s;
+    filter:drop-shadow(0 0 25px gold);
+}
+
+.chocolate:hover{
+    transform:scale(1.1) rotate(8deg);
+}
+
+/* EMOJI */
+.emoji{
+    position:absolute;
+    font-size:35px;
+    animation:pop 1s ease forwards;
+}
+
+@keyframes pop{
+    0%{transform:scale(0);}
+    50%{transform:scale(1.5);}
+    100%{transform:scale(1);}
+}
+
+/* HEART FLOATING */
+.heart{
+    position:absolute;
+    font-size:20px;
+    animation:floatUp linear infinite;
+    opacity:0.7;
+}
+
+@keyframes floatUp{
+    0%{transform:translateY(100vh);}
+    100%{transform:translateY(-10vh);}
+}
+
+/* BINTANG */
+.star{
+    position:absolute;
+    width:4px;
+    height:4px;
+    background:white;
+    border-radius:50%;
+    animation:blink 2s infinite alternate;
+}
+
+@keyframes blink{
+    from{opacity:0.2;}
+    to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="page" id="home">
+    <h1>Happy Valentine’s Day Yopie 💖</h1>
+    <p class="subtitle">Untuk seseorang yang selalu bikin hari lebih indah ✨</p>
+
+    <img src="downloadgram.org_470230189_18478592296058753_4260252382465493106_n.jpg" class="photo">
+
+    <button onclick="showSurprise()">Buka Kejutan 🍫</button>
+</div>
+
+<div class="page" id="surprise">
+    <h1>Ini Coklat Spesial Untuk Kamu 🍫</h1>
+    <p class="subtitle">Pencet coklatnya dan lihat apa yang keluar 😜✨</p>
+
+    <img src="monton_baik_sekali_yaaaaaa-removebg-preview.png" 
+         class="chocolate" 
+         onclick="spawnEmoji(event)">
+
+    <br><br>
+    <button onclick="goBack()">Kembali</button>
+</div>
+
+<script>
+
+function showSurprise(){
+    document.getElementById("home").style.opacity="0";
+    setTimeout(()=>{
+        document.getElementById("home").style.pointerEvents="none";
+        document.getElementById("surprise").style.opacity="1";
+        document.getElementById("surprise").style.pointerEvents="all";
+        createOrnaments();
+    },600);
+}
+
+function goBack(){
+    document.getElementById("surprise").style.opacity="0";
+    document.getElementById("surprise").style.pointerEvents="none";
+    document.getElementById("home").style.opacity="1";
+    document.getElementById("home").style.pointerEvents="all";
+}
+
+/* Emoji Ngelede */
+function spawnEmoji(e){
+    const emojis=["😜","😝","🤪","😂","💋","🥰"];
+    for(let i=0;i<5;i++){
+        let emoji=document.createElement("div");
+        emoji.classList.add("emoji");
+        emoji.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+        emoji.style.left=(e.pageX + Math.random()*50 - 25)+"px";
+        emoji.style.top=(e.pageY + Math.random()*50 - 25)+"px";
+        document.body.appendChild(emoji);
+        setTimeout(()=>{emoji.remove();},1000);
+    }
+}
+
+/* ORNAMEN */
+function createOrnaments(){
+    for(let i=0;i<30;i++){
+        let heart=document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML="💖";
+        heart.style.left=Math.random()*100+"%";
+        heart.style.animationDuration=(Math.random()*6+4)+"s";
+        document.body.appendChild(heart);
+    }
+
+    for(let i=0;i<40;i++){
+        let star=document.createElement("div");
+        star.classList.add("star");
+        star.style.left=Math.random()*100+"%";
+        star.style.top=Math.random()*100+"%";
+        document.body.appendChild(star);
+    }
+}
+
+createOrnaments();
+
+</script>
+
+</body>
+</html>
